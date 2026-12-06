@@ -86,6 +86,12 @@ const platforms = [
     href: "/comparativa",
     type: "APP",
   },
+  {
+    title: "Toma de datos",
+    description: "Contrato con firma en el móvil",
+    href: "/contrato",
+    type: "APP",
+  },
 ];
 
 function Arrow() {

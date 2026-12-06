@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   AnimatePresence,
@@ -1403,6 +1404,22 @@ export default function ComparativaPage() {
             </motion.section>
           )}
         </AnimatePresence>
+
+        <section className="mt-14 flex flex-col gap-4 rounded-2xl border border-black/10 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="max-w-xl">
+            <h2 className="cmp-title-lg">¿Contratamos?</h2>
+            <p className="cmp-muted mt-2 text-sm">
+              Rellena la toma de datos del cliente, firma en el móvil y
+              descarga el contrato en PDF.
+            </p>
+          </div>
+          <Link
+            href="/contrato"
+            className="cmp-btn cmp-btn--primary w-full shrink-0 sm:w-auto"
+          >
+            Rellenar toma de datos
+          </Link>
+        </section>
       </main>
 
       <AnimatePresence>

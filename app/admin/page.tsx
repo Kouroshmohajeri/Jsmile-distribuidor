@@ -1,8 +1,10 @@
 import { UserButton } from "@clerk/nextjs";
+
 import { requireAdmin } from "@/lib/auth";
 
 import AdminSales from "./AdminSales";
 import UserManagement from "./UserManagement";
+import ContratoCodes from "./ContratoCodes";
 
 export default async function AdminPage() {
   const admin = await requireAdmin();
@@ -31,6 +33,8 @@ export default async function AdminPage() {
 
       <div className="relative mx-auto -mt-5 max-w-5xl space-y-5 px-4">
         <UserManagement />
+
+        <ContratoCodes />
 
         <section className="rounded-3xl border border-[#e4e6ec] bg-white p-5 shadow-sm sm:p-7">
           <div className="border-b border-[#eef0f3] pb-5">
