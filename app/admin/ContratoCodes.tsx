@@ -12,7 +12,7 @@ type Code = {
 };
 
 const inputCls =
-  "w-full rounded-xl border border-[#dfe2e8] bg-white px-4 py-3 text-sm font-medium outline-none transition focus:border-[#1b2559] focus:ring-2 focus:ring-[#1b2559]/10";
+  "w-full rounded-xl border border-[#dfe2e8] bg-white px-4 py-3 text-base font-medium sm:text-sm outline-none transition focus:border-[#1b2559] focus:ring-2 focus:ring-[#1b2559]/10";
 
 const fmtDate = (v?: string) =>
   v

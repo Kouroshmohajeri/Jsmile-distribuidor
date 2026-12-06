@@ -74,7 +74,7 @@ const initialState = (): FormState => ({
 });
 
 const inputCls =
-  "w-full rounded-xl border border-[#dfe2ec] bg-white px-3.5 py-3 text-[15px] text-[#12141c] outline-none transition placeholder:text-[#b3b8c7] focus:border-[#11183c] focus:ring-2 focus:ring-[#11183c]/10";
+  "w-full rounded-xl border border-[#dfe2ec] bg-white px-3.5 py-3 text-base text-[#12141c] outline-none transition placeholder:text-[#b3b8c7] focus:border-[#11183c] focus:ring-2 focus:ring-[#11183c]/10";
 
 function Section({
   n,
