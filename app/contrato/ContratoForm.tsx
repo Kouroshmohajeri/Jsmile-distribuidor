@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import SignaturePad from "./SignaturePad";
@@ -267,11 +266,12 @@ function SignatureSlot({
 export default function ContratoForm({
   agente,
   dniComercial,
+  onLock,
 }: {
   agente: string;
   dniComercial: string;
+  onLock: () => void;
 }) {
-  const router = useRouter();
   const [rawForm, setForm] = useState<FormState>(initialState);
   // Fill any field missing from an older saved draft / Fast Refresh state.
   // The comercial's name and DNI always come from their access code.
@@ -471,8 +471,8 @@ export default function ContratoForm({
     } catch {
       /* ignore */
     }
-    await fetch("/api/contrato/acceso", { method: "DELETE" });
-    router.refresh();
+    onLock();
+    fetch("/api/contrato/acceso", { method: "DELETE" }).catch(() => {});
   };
 
   const reset = () => {

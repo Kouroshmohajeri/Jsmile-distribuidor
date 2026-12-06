@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
-export default function CodeGate() {
-  const router = useRouter();
+export default function CodeGate({
+  onUnlock,
+}: {
+  onUnlock: (agent: { fullName: string; dni: string }) => void;
+}) {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -23,7 +25,7 @@ export default function CodeGate() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Código no válido.");
-      router.refresh();
+      onUnlock({ fullName: data.fullName, dni: data.dni });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Código no válido.");
       setBusy(false);

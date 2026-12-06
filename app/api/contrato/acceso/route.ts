@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 
 import {
   CONTRATO_COOKIE,
@@ -40,7 +40,11 @@ export async function POST(request: Request) {
   const code = normalizeCode(body.code);
 
   await dbConnect();
-  const found = code ? await ContratoCode.findOne({ code, active: true }) : null;
+  const found = code
+    ? await ContratoCode.findOne({ code, active: true })
+        .select("_id fullName dni")
+        .lean()
+    : null;
 
   if (!found) {
     const current = entry && entry.reset > now ? entry : { count: 0, reset: now + WINDOW_MS };
@@ -50,8 +54,12 @@ export async function POST(request: Request) {
   }
 
   fails.delete(ip);
-  found.lastUsedAt = new Date();
-  await found.save();
+  // Don't make the comercial wait for this write.
+  after(() =>
+    ContratoCode.updateOne({ _id: found._id }, { lastUsedAt: new Date() }).catch(
+      (err) => console.error("lastUsedAt update failed", err),
+    ),
+  );
 
   const response = NextResponse.json({ fullName: found.fullName, dni: found.dni });
   response.cookies.set(CONTRATO_COOKIE, createAccessToken(found._id.toString()), {

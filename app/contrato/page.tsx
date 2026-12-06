@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 
 import { getContratoAgent } from "@/lib/contrato-access";
-import CodeGate from "./CodeGate";
-import ContratoForm from "./ContratoForm";
+import ContratoAccess from "./ContratoAccess";
 
 export const dynamic = "force-dynamic";
 
@@ -14,7 +13,5 @@ export const metadata: Metadata = {
 export default async function ContratoPage() {
   const agent = await getContratoAgent();
 
-  if (!agent) return <CodeGate />;
-
-  return <ContratoForm agente={agent.fullName} dniComercial={agent.dni} />;
+  return <ContratoAccess initialAgent={agent} />;
 }
