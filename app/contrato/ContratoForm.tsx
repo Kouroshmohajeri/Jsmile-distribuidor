@@ -12,21 +12,21 @@ import {
   type Servicio,
 } from "./contratoPdf";
 
-const today = () => {
+export const today = () => {
   const d = new Date();
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
 };
 
 /** Mask any typing into dd/mm/yyyy. */
-const maskDate = (raw: string) => {
+export const maskDate = (raw: string) => {
   const d = raw.replace(/\D/g, "").slice(0, 8);
   if (d.length <= 2) return d;
   if (d.length <= 4) return `${d.slice(0, 2)}/${d.slice(2)}`;
   return `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}`;
 };
 
-const isValidDate = (v: string) => {
+export const isValidDate = (v: string) => {
   const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
   if (!m) return false;
   const [day, month, year] = [Number(m[1]), Number(m[2]), Number(m[3])];
@@ -73,10 +73,10 @@ const initialState = (): FormState => ({
   dniComercial: "",
 });
 
-const inputCls =
+export const inputCls =
   "w-full rounded-xl border border-[#dfe2ec] bg-white px-3.5 py-3 text-base text-[#12141c] outline-none transition placeholder:text-[#b3b8c7] focus:border-[#11183c] focus:ring-2 focus:ring-[#11183c]/10";
 
-function Section({
+export function Section({
   n,
   title,
   children,
@@ -98,7 +98,7 @@ function Section({
   );
 }
 
-function Field({
+export function Field({
   label,
   full,
   hint,
@@ -120,7 +120,7 @@ function Field({
   );
 }
 
-function Toggle({
+export function Toggle({
   checked,
   onChange,
   label,
@@ -158,7 +158,7 @@ function Toggle({
   );
 }
 
-function DateInput({
+export function DateInput({
   value,
   onChange,
 }: {
@@ -215,7 +215,7 @@ function GiftCardInput({
   );
 }
 
-function SignatureSlot({
+export function SignatureSlot({
   label,
   value,
   onOpen,

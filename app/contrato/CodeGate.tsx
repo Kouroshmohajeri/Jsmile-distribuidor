@@ -5,8 +5,14 @@ import { useState } from "react";
 
 export default function CodeGate({
   onUnlock,
+  subtitle = "Para la contratación de servicios",
+  backHref = "/comparativa",
+  backLabel = "Volver a la comparativa",
 }: {
   onUnlock: (agent: { fullName: string; dni: string }) => void;
+  subtitle?: string;
+  backHref?: string;
+  backLabel?: string;
 }) {
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -37,6 +43,7 @@ export default function CodeGate({
       <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
         <p className="text-[10px] font-bold uppercase tracking-[2.5px] text-[#aeb5d0]">jsmile.es</p>
         <h1 className="mt-1 text-2xl font-extrabold">Toma de datos</h1>
+        <p className="text-xs font-bold text-[#aeb5d0]">{subtitle}</p>
         <p className="mt-2 text-sm text-[#aeb5d0]">
           Introduce tu código de comercial para rellenar el contrato.
         </p>
@@ -67,8 +74,8 @@ export default function CodeGate({
         <p className="mt-6 text-center text-xs text-[#aeb5d0]">
           ¿No tienes código? Pídeselo a tu administrador.
         </p>
-        <Link href="/comparativa" className="mt-3 text-center text-sm font-bold text-white/80 underline">
-          Volver a la comparativa
+        <Link href={backHref} className="mt-3 text-center text-sm font-bold text-white/80 underline">
+          {backLabel}
         </Link>
       </div>
     </main>

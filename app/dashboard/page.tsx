@@ -92,6 +92,12 @@ const platforms = [
     href: "/contrato",
     type: "APP",
   },
+  {
+    title: "Toma de datos fibra",
+    description: "Fibra y líneas móviles",
+    href: "/contrato-fibra",
+    type: "APP",
+  },
 ];
 
 function Arrow() {
