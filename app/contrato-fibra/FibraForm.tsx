@@ -349,9 +349,16 @@ export default function FibraForm({
     if (form.fechaNacimiento && !isValidDate(form.fechaNacimiento))
       missing.push("fecha de nacimiento correcta (dd/mm/aaaa)");
     if (!isValidDate(form.fecha)) missing.push("fecha correcta (dd/mm/aaaa)");
-    if (!form.firmaCliente) missing.push("firma del cliente");
     if (missing.length) {
       setError(`Falta: ${missing.join(", ")}.`);
+      return;
+    }
+    // The client's signature is optional: warn, but let the comercial continue.
+    if (
+      !form.firmaCliente &&
+      !confirm("Falta la firma del cliente. ¿Generar el PDF sin firma?")
+    ) {
+      setError("Falta la firma del cliente. Puedes firmar en «Firmas» o generar el PDF sin ella.");
       return;
     }
 
