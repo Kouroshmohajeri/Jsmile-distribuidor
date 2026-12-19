@@ -98,6 +98,12 @@ const platforms = [
     href: "/contrato-fibra",
     type: "APP",
   },
+  {
+    title: "Cobertura",
+    description: "Consulta por dirección (Likes)",
+    href: "/cobertura",
+    type: "APP",
+  },
 ];
 
 function Arrow() {
